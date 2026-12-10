@@ -1,7 +1,12 @@
 name = "aurora-noel"
 compatibility_date = "2026-11-01"
 pages_build_output_dir = "dist"
+main = "worker.js"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
 
 [[kv_namespaces]]
 binding = "GIFTS_KV"
-id = "e389a00e72454b1f9d40ae48b9769e32"
+id = "95beb9ebc5b64f5687594d9050e37d25"
