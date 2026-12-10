@@ -253,7 +253,14 @@ export function makeGallery(reduce, renderer) {
 
     root.getWorldQuaternion(facing).invert().multiply(camera.quaternion)
     if (selected) {
-      preview.set(.10, -.14, -5.4).applyQuaternion(camera.quaternion).add(camera.position)
+      // 放大后的照片要落在屏幕中央、完整可见：竖屏手机视野窄，固定距离会偏右出界，
+      // 按相机视野与宽高比推算距离，并抵消 setViewOffset 带来的画面偏移
+      const halfH = Math.tan(T.MathUtils.degToRad(camera.fov / 2))
+      const halfW = halfH * camera.aspect
+      const dist = Math.max(5.4, (.67 * 1.3 + .12) / Math.max(.2, halfW * .94))
+      const shiftY = camera.view?.enabled ? camera.view.offsetY / (camera.view.fullHeight || 1) : 0
+      const offX = camera.aspect < .75 ? 0 : .10
+      preview.set(offX, -.14 - shiftY * 2 * dist * halfH, -dist).applyQuaternion(camera.quaternion).add(camera.position)
       root.worldToLocal(preview)
     }
 
